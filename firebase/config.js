@@ -1,17 +1,15 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
+import { getFunctions } from 'firebase/functions';
 
 // Your Firebase configuration
 // Replace with your actual Firebase config
-const firebaseConfig = {
-  apiKey: "AIzaSyDg-BHK8078vAW_BluKqU4dSIQnKcpqCSc",
-  authDomain: "dtmtracker.firebaseapp.com",
-  projectId: "dtmtracker",
-  storageBucket: "dtmtracker.firebasestorage.app",
-  messagingSenderId: "1044837519393",
-  appId: "1:1044837519393:web:8061465202022152565360"
-};
+// Import the functions you need from the SDKs you need
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
 
 
 // Initialize Firebase
@@ -22,5 +20,8 @@ export const auth = getAuth(app);
 
 // Initialize Cloud Firestore and get a reference to the service
 export const db = getFirestore(app);
+
+// Initialize Firebase Cloud Functions
+export const functions = getFunctions(app);
 
 export default app;

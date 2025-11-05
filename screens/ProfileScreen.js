@@ -11,7 +11,7 @@ import {
   Platform
 } from 'react-native';
 import { useAuth } from '../context/AuthContext';
-import { validateAmount } from '../utils/helpers';
+import { validateAmount, formatCurrency } from '../utils/helpers';
 import { COLORS } from '../utils/constants';
 
 const ProfileScreen = () => {
@@ -158,7 +158,7 @@ const ProfileScreen = () => {
             ) : (
               <Text style={styles.budgetValue}>
                 {userData?.monthlyBudget 
-                  ? `$${userData.monthlyBudget.toLocaleString()}` 
+                  ? formatCurrency(userData.monthlyBudget)
                   : 'Not set'
                 }
               </Text>

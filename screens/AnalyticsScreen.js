@@ -38,7 +38,7 @@ const AnalyticsScreen = () => {
     const data = [];
     const labels = [];
     
-    for (let i = 6; i >= 0; i--) {
+    for (let i = 3; i >= 0; i--) {
       const date = new Date();
       date.setDate(date.getDate() - i);
       const dateStr = date.toISOString().split('T')[0];
@@ -50,7 +50,8 @@ const AnalyticsScreen = () => {
       const dayTotal = dayExpenses.reduce((sum, expense) => sum + expense.amount, 0);
       
       data.push(dayTotal);
-      labels.push(date.toLocaleDateString('en-US', { weekday: 'short' }));
+      const monthShort = date.toLocaleString('en-US', { month: 'short' });
+      labels.push(`${date.getDate()} ${monthShort}`);
     }
     
     return { data, labels };
@@ -65,7 +66,7 @@ const AnalyticsScreen = () => {
     color: (opacity = 1) => `rgba(46, 134, 171, ${opacity})`,
     labelColor: (opacity = 1) => `rgba(51, 51, 51, ${opacity})`,
     style: {
-      borderRadius: 16
+      borderRadius: 15
     },
     propsForDots: {
       r: "6",
@@ -82,7 +83,7 @@ const AnalyticsScreen = () => {
     color: (opacity = 1) => `rgba(46, 134, 171, ${opacity})`,
     labelColor: (opacity = 1) => `rgba(51, 51, 51, ${opacity})`,
     style: {
-      borderRadius: 16
+      borderRadius: 15
     },
     propsForDots: {
       r: "6",

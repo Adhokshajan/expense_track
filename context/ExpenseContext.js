@@ -44,10 +44,11 @@ export const ExpenseProvider = ({ children }) => {
     return currentMonthExpenses.reduce((total, expense) => total + expense.amount, 0);
   };
 
-  // Calculate remaining budget
+  // Calculate remaining budget (never goes negative)
   const getRemainingBudget = () => {
     if (!userData || !userData.monthlyBudget) return 0;
-    return userData.monthlyBudget - getTotalExpenses();
+    const remaining = userData.monthlyBudget - getTotalExpenses();
+    return Math.max(0, remaining); // Return 0 if budget is exceeded
   };
 
   // Get expenses by category

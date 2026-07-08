@@ -189,33 +189,7 @@ export const EXPENSE_CATEGORIES = [
 ];
 ```
 
-## 🚀 Deployment
 
-### Android
-```bash
-expo build:android
-```
-
-### iOS
-```bash
-expo build:ios
-```
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Create a Pull Request
-
-## 📞 Support
-
-For support, email your-email@example.com or create an issue in the repository.
 
 ---
 
